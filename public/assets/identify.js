@@ -37,7 +37,7 @@ const SIGNUP_PENDING_KEY = 'fc-identify-signup-pending';
 
 const $ = (id) => document.getElementById(id);
 const els = {
-  dropZone: $('drop-zone'), fileInput: $('file-input'), cameraInput: $('camera-input'),
+  dropZone: $('drop-zone'), fileInput: $('file-input'), cameraInput: $('camera-input'), albumInput: $('album-input'),
   previewWrap: $('preview-wrap'), previewImg: $('preview-img'), changeBtn: $('change-btn'),
   spinner: $('spinner'), errorBox: $('error-box'), results: $('results'), resultsBody: $('results-body'),
   quota: $('fc-quota'), demo: $('fc-demo'), modal: $('fc-signup'), form: $('fc-signup-form'),
@@ -304,7 +304,7 @@ function show(el, on) { if (el) el.style.display = on ? 'block' : 'none'; }
 function resetView() {
   show(els.dropZone, true); show(els.previewWrap, false); show(els.spinner, false);
   show(els.results, false); show(els.errorBox, false);
-  els.fileInput.value = ''; els.cameraInput.value = '';
+  els.fileInput.value = ''; els.cameraInput.value = ''; if (els.albumInput) els.albumInput.value = '';
 }
 
 function showError(html, retry) {
@@ -569,6 +569,7 @@ async function init() {
   els.dropZone.addEventListener('drop', (ev) => handleFile(ev.dataTransfer.files[0]));
   els.fileInput.addEventListener('change', () => handleFile(els.fileInput.files[0]));
   els.cameraInput.addEventListener('change', () => handleFile(els.cameraInput.files[0]));
+  if (els.albumInput) els.albumInput.addEventListener('change', () => handleFile(els.albumInput.files[0]));
   els.changeBtn.addEventListener('click', resetView);
   els.form.addEventListener('submit', submitSignup);
   els.modeToggle.addEventListener('click', () => setSignupMode(signupMode === 'signup' ? 'signin' : 'signup'));
