@@ -234,6 +234,11 @@ section.content-section li::marker{color:var(--teal)}
 .fc-link-btn{background:none;border:none;color:#7DEBFF;font:600 .86rem var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
 .fc-store{display:inline-flex;align-items:center;padding:11px 18px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink);font-size:.84rem;font-weight:700;text-decoration:none;background:rgba(255,255,255,.07)}
 .fc-store:hover{background:rgba(255,255,255,.13);color:#fff}
+/* Desktop store QR codes under the store buttons (storeQrCodes in identify.js). */
+.fc-qrs{display:flex;flex-wrap:wrap;align-items:center;gap:14px;width:100%;margin-top:6px}
+.fc-qr{margin:0;text-align:center;font-size:.74rem;font-weight:700;color:var(--ink)}
+.fc-qr img{display:block;width:96px;height:96px;margin:0 auto 4px;padding:5px;border-radius:10px;background:#fff;box-sizing:content-box}
+.fc-qr-note{font-size:.8rem;color:var(--muted);max-width:170px}
 .fc-store-soon{color:var(--muted);font-weight:500;border-style:dashed}
 .no-fish{padding:26px 20px;text-align:center;color:var(--ink-2)}
 
