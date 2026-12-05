@@ -20,7 +20,7 @@ const CONFIG = {
   openBase: 'https://fishcareai.com/open',
   appStoreUrl: 'https://apps.apple.com/app/fishcare-ai/id6793299571',
   playUrl: 'https://play.google.com/store/apps/details?id=com.fishcareai.app',
-  playLive: false, // keep in step with PLAY_LIVE in www assets/site-compliance.js
+  playLive: true, // Google Play listing public since 2026-11-15; keep in step with PLAY_LIVE in www assets/site-compliance.js
   // True once the App Store build with fish identification and /open/species links
   // (1.1.0) is live (App Store 1.1.0, released 2026-11-24).
   iosIdentifyLive: true,
@@ -78,7 +78,12 @@ function storeButtons(placement) {
     : `<span class="fc-store fc-store-soon">Android app coming soon</span>`;
   if (p === 'ios') return ios;
   if (p === 'android') return android;
-  return ios + android;
+  return ios + android + storeQrCodes();
+}
+// Desktop: App Store and Google Play QR codes (same files as the www app ads).
+function storeQrCodes() {
+  const qr = (file, label) => `<figure class="fc-qr"><img src="https://www.fishcareai.com/assets/${file}" alt="QR code to get FishCare AI on ${label}" width="96" height="96" loading="lazy">${label}</figure>`;
+  return `<div class="fc-qrs">${qr('app-qr-app-store.svg', 'App Store')}${CONFIG.playLive ? qr('app-qr-google-play.svg', 'Google Play') : ''}<span class="fc-qr-note">Scan with your phone camera to get the app.</span></div>`;
 }
 
 // ── Auth: real Supabase, or a localStorage stand-in while mocking ──────────
