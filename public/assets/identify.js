@@ -21,6 +21,9 @@ const CONFIG = {
   appStoreUrl: 'https://apps.apple.com/app/fishcare-ai/id6793299571',
   playUrl: 'https://play.google.com/store/apps/details?id=com.fishcareai.app',
   playLive: true, // Google Play listing public since 2026-11-15; keep in step with PLAY_LIVE in www assets/site-compliance.js
+  // App Store Connect provider token: without pt= Apple does not attribute the
+  // download to the ct campaign. Same value as www assets/app-cta.js.
+  appProviderToken: '128992060',
   // True once the App Store build with fish identification and /open/species links
   // (1.1.0) is live (App Store 1.1.0, released 2026-11-24).
   iosIdentifyLive: true,
@@ -72,7 +75,7 @@ function openAppUrl(speciesId) {
 }
 function storeButtons(placement) {
   const p = platform();
-  const ios = `<a class="fc-store" data-store="ios" href="${esc(CONFIG.appStoreUrl)}?ct=${encodeURIComponent('web-' + placement)}&amp;mt=8" rel="noopener">Download on the App Store</a>`;
+  const ios = `<a class="fc-store" data-store="ios" href="${esc(CONFIG.appStoreUrl)}?pt=${CONFIG.appProviderToken}&amp;ct=${encodeURIComponent('web-' + placement)}&amp;mt=8" rel="noopener">Download on the App Store</a>`;
   const android = CONFIG.playLive
     ? `<a class="fc-store" data-store="android" href="${esc(CONFIG.playUrl)}&amp;referrer=${encodeURIComponent('utm_source=fishcareai.com&utm_medium=web&utm_campaign=' + placement)}" rel="noopener">Get it on Google Play</a>`
     : `<span class="fc-store fc-store-soon">Android app coming soon</span>`;
