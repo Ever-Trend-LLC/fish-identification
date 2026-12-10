@@ -363,3 +363,22 @@ section.content-section li::marker{color:var(--teal)}
 .idc-body ul{margin:2px 0 0;padding-left:18px;font-size:.88rem;color:var(--ink-2);line-height:1.5}
 .idc-body li{margin:2px 0}
 .idc-meta{margin:auto 0 0;padding-top:6px;font-size:.78rem;color:var(--muted);border-top:1px solid var(--line)}
+
+/* ── Chart pages: photo-ID CTA + common-species grid in the first screen ── */
+.hero .hero-id{margin:4px 0 22px}
+.hero .hero-app{font-size:.88rem;color:var(--muted);margin:12px 0 0;line-height:1.5}
+.hero .hero-app a{color:var(--teal);font-weight:600}
+.hero .quick-id-h{font-size:.9rem;font-weight:600;color:var(--ink);margin:0 0 10px}
+.quick-id{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.quick-id a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink-2);font-size:.8rem;font-weight:600;line-height:1.25}
+.quick-id img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px;background:#0b2e47;border:1px solid var(--line)}
+.quick-id a:hover{color:var(--teal)}
+.quick-id a:hover img{border-color:var(--cyan)}
+.hero .hero-intro{margin-bottom:0}
+.id-chart tr[id],.id-card[id]{scroll-margin-top:140px}
+@media(max-width:900px){.quick-id{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){
+  .hero .hero-id .try-btn{width:100%}
+  .quick-id{gap:8px}
+  .quick-id a{font-size:.72rem}
+}
