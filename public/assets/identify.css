@@ -241,6 +241,14 @@ section.content-section li::marker{color:var(--teal)}
 .fc-qr-note{font-size:.8rem;color:var(--muted);max-width:170px}
 .fc-store-soon{color:var(--muted);font-weight:500;border-style:dashed}
 .no-fish{padding:26px 20px;text-align:center;color:var(--ink-2)}
+/* App box under the identified fish (resultAppBox in identify.js). */
+.fc-result-app{margin-top:16px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(30,207,247,.16),rgba(124,58,237,.16));border:1px solid var(--line-2)}
+.fc-result-app strong{display:block;color:var(--ink);font-size:1rem;line-height:1.3;margin-bottom:4px}
+.fc-result-app p{color:var(--ink-2);font-size:.86rem;line-height:1.55;margin:0}
+.fc-result-app .fc-actions{margin-top:12px}
+.fc-result-app .fc-link-btn{display:inline-block;margin-top:10px;font-size:.82rem}
+.fc-store-main{background:var(--grad);border-color:transparent;color:#fff;padding:12px 22px;font-size:.9rem}
+.fc-store-main:hover{filter:brightness(1.08);background:var(--grad)}
 
 /* Sign-up dialog */
 .fc-modal{margin:auto;max-width:440px;width:calc(100% - 32px);border:1px solid var(--line-2);border-radius:24px;background:linear-gradient(160deg,#0A3350,#051A2C);color:var(--ink);padding:28px 24px;box-shadow:0 40px 120px rgba(0,0,0,.6)}

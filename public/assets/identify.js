@@ -334,9 +334,26 @@ function renderQuota(q) {
 
 function confClass(c) { return c === 'High' ? 'acc-badge' : c === 'Moderate' ? 'acc-badge mid' : 'acc-badge low'; }
 
-function saveButton(speciesId) {
-  const label = CONFIG.iosIdentifyLive ? 'Save this fish in the app' : 'Get the FishCare AI app';
-  return `<a class="upload-btn fc-open-app" href="${esc(openAppUrl(speciesId))}" data-species="${esc(speciesId || '')}">${label}</a>`;
+// Right under the answer: log this fish in the app. Phones get their own store
+// (the app opens straight to the camera ID and keeps a log of finds); desktop gets
+// both stores and QR codes. ct / utm_campaign = web-identify-result.
+function resultAppBox(top) {
+  const p = platform();
+  const name = esc(top.commonName || 'this fish');
+  const ios = `<a class="fc-store fc-store-main" data-store="ios" href="${esc(CONFIG.appStoreUrl)}?pt=${CONFIG.appProviderToken}&amp;ct=web-identify-result&amp;mt=8" rel="noopener">Download on the App Store</a>`;
+  const android = CONFIG.playLive
+    ? `<a class="fc-store fc-store-main" data-store="android" href="${esc(CONFIG.playUrl)}&amp;referrer=${encodeURIComponent('utm_source=fishcareai.com&utm_medium=web&utm_campaign=web-identify-result')}" rel="noopener">Get it on Google Play</a>`
+    : '';
+  const buttons = p === 'ios' ? ios : p === 'android' ? (android || ios) : ios + android;
+  const open = CONFIG.iosIdentifyLive && top.speciesId
+    ? `<a class="fc-link-btn fc-open-app" href="${esc(openAppUrl(top.speciesId))}" data-species="${esc(top.speciesId)}">Already have the app? Open ${name} in it</a>` : '';
+  return `<div class="fc-result-app" data-species="${esc(top.speciesId || '')}">
+      <strong>Save ${name} to your fish log</strong>
+      <p>The free FishCare AI app identifies fish with your phone camera and keeps every find in one log, with care notes for each.</p>
+      <div class="fc-actions">${buttons}</div>
+      ${p === 'desktop' ? storeQrCodes() : ''}
+      ${open}
+    </div>`;
 }
 
 function renderResult(ident, quota) {
@@ -380,16 +397,15 @@ function renderResult(ident, quota) {
           <div class="species-name fc-top-name">${esc(top.commonName)}</div>
           <div class="species-sci">${esc(top.scientificName)}</div>
           <div class="species-meta"><span class="${confClass(top.confidence)}">${esc(top.confidence)} confidence</span></div>
-          ${quality}${tips}${notes}
-          <div class="fc-actions">${saveButton(top.speciesId)}</div>
-          <p class="fc-small">${CONFIG.iosIdentifyLive
-            ? `Opens the FishCare AI app if it is installed; otherwise you will see the species page and app download links.${tier !== 'guest' ? ' The full care card is in the app.' : ''}`
-            : 'The app keeps your tank, care reminders and health checks in one place.'}</p>
+          ${quality}
+          ${resultAppBox(top)}
+          ${tips}${notes}
         </div>
         ${more}
       </div>
     </div>`;
   show(els.results, true);
+  track('identify_result_app_view', { species_id: top.speciesId || '', device: platform() });
 }
 
 function renderExhausted(tier, nextStep) {
@@ -586,6 +602,8 @@ async function init() {
   document.addEventListener('click', (ev) => {
     const t = ev.target.closest && ev.target.closest('.fc-signup-open, .fc-open-app, .fc-store');
     if (!t) return;
+    const box = t.closest('.fc-result-app');
+    if (box) track('identify_result_app_click', { store: t.dataset.store || 'open', species_id: box.dataset.species || '', device: platform() });
     if (t.classList.contains('fc-signup-open')) { ev.preventDefault(); openSignup('result'); }
     else if (t.classList.contains('fc-open-app')) track('identify_open_app_click', { species_id: t.dataset.species || '' });
     else if (t.dataset.store) track('identify_store_click', { store: t.dataset.store });
