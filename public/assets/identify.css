@@ -59,6 +59,9 @@ main.id-home{max-width:1160px}
 
 .crumbs,.hero,.id-hero{border:0 solid;border-image:linear-gradient(#051A2C,#051A2C) fill 0/0/0 100vw}
 .hero,.id-hero{border-image-source:var(--band)}
+/* Auto ads often land between the breadcrumb and the title: keep the band whole.
+   !important because site-compliance.js styles these slots with it. */
+.crumbs+.google-auto-placed{margin:0!important;padding-bottom:1.4rem!important;border:0 solid!important;border-image:linear-gradient(#051A2C,#051A2C) fill 0/0/0 100vw!important}
 .crumbs{font-size:.8rem;color:var(--muted);padding:22px 0 0}
 .crumbs a{color:var(--muted);text-decoration:none}
 .crumbs a:hover{color:#fff}
