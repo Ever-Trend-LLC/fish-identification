@@ -49,6 +49,19 @@ const server = http.createServer(async (req, res) => {
     url.pathname = url.pathname.slice(PATH_PREFIX.length) || '/';
   }
 
+  // Pages are canonical without a trailing slash: /identify/<page>/ → 301 to
+  // /identify/<page>. Only for pages that exist, so unknown paths still 404.
+  // Runs before the old-host redirect so those requests also take one hop.
+  const slashed = isRead && url.pathname.match(/^\/([a-z0-9-]+)\/+$/);
+  if (slashed && fs.existsSync(path.join(__dirname, 'public', slashed[1] + '.html'))) {
+    const origin = isProxiedOrLocal(req) ? '' : CANONICAL_ORIGIN;
+    // /index/ is the home page, whose canonical URL is /identify/ itself.
+    const page = slashed[1] === 'index' ? '' : slashed[1];
+    res.writeHead(301, { Location: origin + PATH_PREFIX + '/' + page + url.search });
+    res.end();
+    return;
+  }
+
   // Old hosts → canonical www path (GET/HEAD only; the API is never linked from old hosts).
   if (isRead && !isProxiedOrLocal(req)) {
     res.writeHead(301, { Location: CANONICAL_ORIGIN + PATH_PREFIX + url.pathname + url.search });
@@ -71,7 +84,10 @@ const server = http.createServer(async (req, res) => {
   // GET/HEAD /* – serve static files from public/ (with path-traversal guard)
   if (isRead) {
     const publicDir = path.join(__dirname, 'public');
-    const raw = decodeURIComponent(url.pathname);
+    let raw;
+    // A malformed escape (e.g. %E0%A4) throws; uncaught it would kill the process.
+    try { raw = decodeURIComponent(url.pathname); }
+    catch { res.writeHead(400); res.end('Bad request'); return; }
     const slug = path.normalize(raw).replace(/^[/\\]+/, '') || 'index.html';
     const candidates = [
       path.join(publicDir, slug),
