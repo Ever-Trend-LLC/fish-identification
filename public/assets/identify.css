@@ -413,3 +413,11 @@ section.content-section li::marker{color:var(--teal)}
   .quick-id{gap:8px}
   .quick-id a{font-size:.72rem}
 }
+
+.chart-search{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:16px 0}
+.chart-search label{font-weight:600}
+.chart-search input{flex:1 1 14rem;min-width:0;max-width:100%;border:1px solid var(--line);background:var(--glass-flat);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px}
+.chart-search input::placeholder{color:var(--muted)}
+.chart-search [role=status]{font-size:.9rem;color:var(--ink-2)}
+@media(max-width:520px){.chart-search label,.chart-search [role=status]{flex-basis:100%}}
+@media print{.chart-search{display:none}}
