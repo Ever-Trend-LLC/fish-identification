@@ -123,6 +123,22 @@
         "@type": "Answer",
         "text": "It is sent to Google Gemini through the FishCare AI service only to identify the fish, and the result comes back to your browser. It is not published, not added to a gallery and not stored long term."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you identify this fish for me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Upload a photo with the tool at the top of this page and it names the fish in a few seconds, with up to three candidates and a confidence rating. Without a photo, answer the four questions in the key above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What fish did I catch?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Photograph the fish from the side right after you land it, before the colours fade, and upload it here. Then confirm the match on the chart for your area, such as the regional fish charts, and check local rules before you keep it."
+      }
     }
   ]
 }
@@ -207,6 +223,32 @@
     </div>
   </section>
 
+  <section class="content-section" id="identify-by-picture">
+    <h2>Identify Fish by Picture: 3 Steps</h2>
+    <ol>
+      <li><strong>Take the picture.</strong> Photograph the whole fish from the side, with the fins, tail and mouth in frame.</li>
+      <li><strong>Upload it</strong> with the tool above, from your camera, files or photo library. No sign-up is needed for your first identifications.</li>
+      <li><strong>Check the match.</strong> Read the confidence rating, then open the species chart linked to the result and compare the trait it names.</li>
+    </ol>
+    <h3>Tips for a better photo</h3>
+    <ul>
+      <li><strong>Shoot the whole fish from the side.</strong> Body depth, fin placement and markings carry most of the signal. Head-on and top-down shots cause most wrong answers.</li>
+      <li><strong>Keep the fins and tail in frame,</strong> and let the fish fill at least a third of the picture.</li>
+      <li><strong>Kill the glare.</strong> Flash off, shoot square to the glass, avoid heavy blue reef lighting.</li>
+      <li><strong>For a caught fish,</strong> photograph it wet on a plain background before the colours fade.</li>
+    </ul>
+    <div class="table-scroll"><table class="id-chart">
+      <thead><tr><th>Good photo</th><th>Poor photo</th></tr></thead>
+      <tbody>
+        <tr><td>Side-on, whole fish in frame</td><td>Head-on, from above, or tail cut off</td></tr>
+        <tr><td>Fish fills a third of the picture or more</td><td>Small fish in a big tank shot</td></tr>
+        <tr><td>Flash off, camera square to the glass</td><td>Glare, reflections or heavy blue light</td></tr>
+        <tr><td>Caught fish photographed wet, right away</td><td>Faded colours after an hour in a cooler</td></tr>
+      </tbody>
+    </table></div>
+    <p class="callout"><strong>Reading the confidence rating:</strong> High is usually reliable. Moderate is a shortlist to check against the species guide. Limited is a guess, so retake the photo. Line-bred aquarium morphs, juveniles and hybrids are the hardest cases. Do not use any identifier to decide whether a catch is legal to keep.</p>
+  </section>
+
   <section class="content-section" id="identify-by-traits">
     <h2>Identify a fish without a photo: four questions</h2>
     <p>Answer what you saw, one trait at a time. The count shows how many of the 68 species in this key still fit after each answer, from aquarium fish to reef fish and fish you might catch. Pick &ldquo;Not sure&rdquo; for anything you did not see clearly; colour is the least reliable trait because it changes with age, mood and lighting.</p>
@@ -249,16 +291,74 @@
     </div>
     <p>Each species links to its full identification chart or care guide. For anything not listed, the <a href="/identify/fish-identification-chart">fish identification chart with pictures</a> covers 40 more.</p>
   </section>
-
-  <section class="content-section">
-    <h2>Get an accurate result from your photo</h2>
-    <ul>
-      <li><strong>Shoot the whole fish from the side.</strong> Body depth, fin placement and markings carry most of the signal. Head-on and top-down shots cause most wrong answers.</li>
-      <li><strong>Keep the fins and tail in frame,</strong> and let the fish fill at least a third of the picture.</li>
-      <li><strong>Kill the glare.</strong> Flash off, shoot square to the glass, avoid heavy blue reef lighting.</li>
-      <li><strong>For a caught fish,</strong> photograph it wet on a plain background before the colours fade.</li>
-    </ul>
-    <p class="callout"><strong>Reading the confidence rating:</strong> High is usually reliable. Moderate is a shortlist to check against the species guide. Limited is a guess, so retake the photo. Line-bred aquarium morphs, juveniles and hybrids are the hardest cases. Do not use any identifier to decide whether a catch is legal to keep.</p>
+  <section class="content-section" id="guides">
+    <h2>What Type of Fish Is This? Guides by Type and Region</h2>
+    <p>Know roughly where the fish came from or what group it belongs to? Open the matching chart and compare it against photos of the fish it is most often confused with.</p>
+    <h3>By region</h3>
+    <nav class="related-links" aria-label="By region identification guides">
+      <a href="/identify/fish-identification-by-region"><strong>Fish identification by region</strong></a>
+      <a href="/identify/florida-fish-identification">Florida</a>
+      <a href="/identify/gulf-of-mexico-fish-identification">Gulf of Mexico</a>
+      <a href="/identify/texas-fish-identification">Texas</a>
+      <a href="/identify/caribbean-fish-identification">Caribbean</a>
+      <a href="/identify/hawaii-fish-identification">Hawaii</a>
+      <a href="/identify/california-fish-identification">California</a>
+      <a href="/identify/great-lakes-fish-identification">Great Lakes</a>
+      <a href="/identify/michigan-fish-identification">Michigan</a>
+      <a href="/identify/ohio-fish-identification">Ohio</a>
+    </nav>
+    <h3>Freshwater fish</h3>
+    <nav class="related-links" aria-label="Freshwater fish identification guides">
+      <a href="/identify/freshwater-fish-identification"><strong>Freshwater fish identification chart</strong></a>
+      <a href="/identify/bass-identification">Bass</a>
+      <a href="/identify/trout-identification">Trout</a>
+      <a href="/identify/salmon-identification">Salmon</a>
+      <a href="/identify/sunfish-identification">Sunfish</a>
+      <a href="/identify/catfish-identification">Catfish</a>
+    </nav>
+    <h3>Saltwater fish</h3>
+    <nav class="related-links" aria-label="Saltwater fish identification guides">
+      <a href="/identify/saltwater-fish-identification"><strong>Saltwater fish identification chart</strong></a>
+      <a href="/identify/shark-identification">Sharks</a>
+    </nav>
+    <h3>Reef fish</h3>
+    <nav class="related-links" aria-label="Reef fish identification guides">
+      <a href="/identify/reef-fish-identification"><strong>Reef fish identification</strong></a>
+      <a href="/identify/butterfly-fish">Butterfly fish</a>
+      <a href="/identify/parrot-fish">Parrot fish</a>
+    </nav>
+    <h3>Look-alike fish</h3>
+    <nav class="related-links" aria-label="Look-alike fish identification guides">
+      <a href="/identify/fish-look-alikes"><strong>Fish look-alikes: 24 confused pairs</strong></a>
+      <a href="/identify/koi-vs-goldfish">Koi vs goldfish</a>
+      <a href="/identify/flounder-vs-halibut">Flounder vs halibut</a>
+    </nav>
+    <h3>Aquarium fish</h3>
+    <nav class="related-links" aria-label="Aquarium fish identification guides">
+      <a href="/identify/aquarium-fish-identification"><strong>Aquarium fish identification</strong></a>
+      <a href="/identify/tetra-types">Tetra types</a>
+      <a href="/identify/corydoras-types">Corydoras types</a>
+      <a href="/identify/cichlid-types">Cichlid types</a>
+      <a href="/identify/pleco-types">Pleco types</a>
+      <a href="/identify/guppy-types">Guppy types</a>
+      <a href="/identify/angelfish-identification">Angelfish</a>
+    </nav>
+    <h3>More than fish</h3>
+    <nav class="related-links" aria-label="More than fish identification guides">
+      <a href="/identify/shark-tooth-identification">Shark tooth identification</a>
+    </nav>
+    <h3>Charts</h3>
+    <nav class="related-links" aria-label="Charts identification guides">
+      <a href="/identify/fish-identification-chart">Fish identification chart with pictures (40 species)</a>
+    </nav>
+    <h3>Once you know what it is</h3>
+    <nav class="related-links" aria-label="Related FishCare AI tools">
+      <a href="https://www.fishcareai.com/species">Species encyclopedia</a>
+      <a href="https://www.fishcareai.com/tools/fish-compatibility-checker/">Compatibility checker</a>
+      <a href="https://www.fishcareai.com/tools/aquarium-size-calculator/">Tank size calculator</a>
+      <a href="https://www.fishcareai.com/tools/water-parameter-checker/">Water parameters</a>
+      <a href="https://www.fishcareai.com/fish-health/">Fish diseases</a>
+    </nav>
   </section>
 
   <section class="content-section">
@@ -287,40 +387,14 @@
       <h3>What happens to the photo I upload?</h3>
       <p>It is sent to Google Gemini through the FishCare AI service only to identify the fish, and the result comes back to your browser. It is not published, not added to a gallery and not stored long term.</p>
     </div>
-  </section>
-
-  <section class="content-section">
-    <h2>Fish identification guides by species and region</h2>
-    <nav class="related-links" aria-label="Species identification guides">
-      <a href="/identify/fish-identification-chart">Fish identification chart with pictures</a>
-      <a href="/identify/freshwater-fish-identification">Freshwater fish identification chart</a>
-      <a href="/identify/saltwater-fish-identification">Saltwater fish identification chart</a>
-      <a href="/identify/reef-fish-identification">Reef fish identification</a>
-      <a href="/identify/florida-fish-identification">Florida fish identification chart</a>
-      <a href="/identify/caribbean-fish-identification">Caribbean fish identification chart</a>
-      <a href="/identify/gulf-of-mexico-fish-identification">Gulf of Mexico fish identification chart</a>
-      <a href="/identify/salmon-identification">Salmon identification chart</a>
-      <a href="/identify/parrot-fish">Parrot fish identification</a>
-      <a href="/identify/butterfly-fish">Butterfly fish identification</a>
-      <a href="/identify/angelfish-identification">Angelfish identification</a>
-      <a href="/identify/trout-identification">Trout identification chart</a>
-      <a href="/identify/sunfish-identification">Sunfish identification chart</a>
-      <a href="/identify/hawaii-fish-identification">Hawaii fish identification</a>
-      <a href="/identify/texas-fish-identification">Texas fish identification chart</a>
-      <a href="/identify/great-lakes-fish-identification">Great Lakes fish identification chart</a>
-      <a href="/identify/california-fish-identification">California fish identification chart</a>
-      <a href="/identify/bass-identification">Bass identification chart</a>
-      <a href="/identify/catfish-identification">Catfish identification chart</a>
-      <a href="/identify/shark-identification">Shark identification chart</a>
-    </nav>
-    <h3>Once you know what it is</h3>
-    <nav class="related-links" aria-label="Related FishCare AI tools">
-      <a href="https://www.fishcareai.com/species">Species encyclopedia</a>
-      <a href="https://www.fishcareai.com/tools/fish-compatibility-checker/">Compatibility checker</a>
-      <a href="https://www.fishcareai.com/tools/aquarium-size-calculator/">Tank size calculator</a>
-      <a href="https://www.fishcareai.com/tools/water-parameter-checker/">Water parameters</a>
-      <a href="https://www.fishcareai.com/fish-health/">Fish diseases</a>
-    </nav>
+    <div class="faq-item">
+      <h3>Can you identify this fish for me?</h3>
+      <p>Yes. Upload a photo with the tool at the top of this page and it names the fish in a few seconds, with up to three candidates and a confidence rating. Without a photo, answer the four questions in the key above.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What fish did I catch?</h3>
+      <p>Photograph the fish from the side right after you land it, before the colours fade, and upload it here. Then confirm the match on the chart for your area, such as the <a href="/identify/fish-identification-by-region">regional fish charts</a>, and check local rules before you keep it.</p>
+    </div>
   </section>
   <dialog class="fc-modal" id="fc-signup" aria-labelledby="fc-signup-title">
     <form id="fc-signup-form" method="dialog" novalidate>
