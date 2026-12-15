@@ -627,3 +627,26 @@ init();
 
 // QA hook: lets the mock be reset from the console. Not present in live mode.
 if (MOCK) window.fcIdentifyMockReset = () => { localStorage.removeItem(MOCK_KEY); localStorage.removeItem(QUOTA_KEY); localStorage.removeItem(LAST_RESULT_KEY); location.reload(); };
+
+// App card on the page: the visitor's own store, or both stores with QR codes on desktop.
+(() => {
+  const slot = document.querySelector('[data-id-app-stores]');
+  if (!slot) return;
+  slot.innerHTML = `<div class="fc-actions">${storeButtons('identify-page')}</div>`;
+  const card = slot.closest('.id-app');
+  const p = { placement: 'identify-page', button_location: 'identify-page', page_category: 'tools', page_type: 'fish_identifier', campaign: 'website_app_promotion' };
+  slot.querySelectorAll('a[data-store]').forEach((a) => a.addEventListener('click', () => {
+    const store = a.dataset.store === 'ios' ? 'app_store' : 'google_play';
+    track('app_cta_click', { ...p, destination: store });
+    track('app_promo_click', { ...p, destination: store });
+    track(store === 'app_store' ? 'app_store_click' : 'google_play_click', { ...p, destination: store });
+  }));
+  if (!('IntersectionObserver' in window)) return;
+  const seen = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    seen.disconnect();
+    track('app_cta_view', p);
+    track('app_promo_view', p);
+  }, { threshold: 0.5 });
+  seen.observe(card);
+})();

@@ -421,3 +421,11 @@ section.content-section li::marker{color:var(--teal)}
 .chart-search [role=status]{font-size:.9rem;color:var(--ink-2)}
 @media(max-width:520px){.chart-search label,.chart-search [role=status]{flex-basis:100%}}
 @media print{.chart-search{display:none}}
+
+/* App card on /identify/ (store links upgraded to buttons or QR codes by identify.js) */
+.id-app{display:flex;gap:32px;align-items:center;background:var(--glass-flat);border:1px solid var(--line);border-radius:20px;padding:28px}
+.id-app-text{flex:1;min-width:0}
+.id-app-text ul{margin:12px 0 16px;padding-left:20px}
+.id-app-text li{margin:6px 0}
+.id-app-shot{flex:0 0 200px;width:200px;height:auto;border-radius:22px;border:1px solid var(--line)}
+@media(max-width:700px){.id-app{flex-direction:column;align-items:stretch;padding:20px;gap:18px}.id-app-shot{display:none}}
