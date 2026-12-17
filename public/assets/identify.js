@@ -73,13 +73,27 @@ function openAppUrl(speciesId) {
   const qs = '?src=web-identify';
   return speciesId ? `${CONFIG.openBase}/species/${encodeURIComponent(speciesId)}${qs}` : `${CONFIG.openBase}/${qs}`;
 }
+// Store links, attributed to the "identify" source like www assets/app-cta.js
+// (PRD 1.4.0): App Store ct=identify (with pt), Google Play referrer
+// utm_source=website&utm_campaign=identify&utm_content=<placement>.
+const CTA_SOURCE = 'identify';
+const CTA_TEXT = 'Identify My Fish';
+function iosStoreUrl() {
+  return `${CONFIG.appStoreUrl}?pt=${CONFIG.appProviderToken}&ct=${CTA_SOURCE}&mt=8`;
+}
+function playStoreUrl(placement) {
+  return `${CONFIG.playUrl}&referrer=${encodeURIComponent(`utm_source=website&utm_medium=web&utm_campaign=${CTA_SOURCE}&utm_content=${placement}`)}`;
+}
+// Phones get one "Identify My Fish" button to their own store; desktop gets
+// both store badges and QR codes.
 function storeButtons(placement) {
   const p = platform();
-  const ios = `<a class="fc-store" data-store="ios" href="${esc(CONFIG.appStoreUrl)}?pt=${CONFIG.appProviderToken}&amp;ct=${encodeURIComponent('web-' + placement)}&amp;mt=8" rel="noopener">Download on the App Store</a>`;
+  if (p === 'ios') return `<a class="fc-store fc-store-main" data-store="ios" href="${esc(iosStoreUrl())}" rel="noopener">${CTA_TEXT} &rarr;</a><span class="fc-store-note">Free on the App Store</span>`;
+  if (p === 'android' && CONFIG.playLive) return `<a class="fc-store fc-store-main" data-store="android" href="${esc(playStoreUrl(placement))}" rel="noopener">${CTA_TEXT} &rarr;</a><span class="fc-store-note">Free on Google Play</span>`;
+  const ios = `<a class="fc-store" data-store="ios" href="${esc(iosStoreUrl())}" rel="noopener">Download on the App Store</a>`;
   const android = CONFIG.playLive
-    ? `<a class="fc-store" data-store="android" href="${esc(CONFIG.playUrl)}&amp;referrer=${encodeURIComponent('utm_source=fishcareai.com&utm_medium=web&utm_campaign=' + placement)}" rel="noopener">Get it on Google Play</a>`
+    ? `<a class="fc-store" data-store="android" href="${esc(playStoreUrl(placement))}" rel="noopener">Get it on Google Play</a>`
     : `<span class="fc-store fc-store-soon">Android app coming soon</span>`;
-  if (p === 'ios') return ios;
   if (p === 'android') return android;
   return ios + android + storeQrCodes();
 }
@@ -336,13 +350,13 @@ function confClass(c) { return c === 'High' ? 'acc-badge' : c === 'Moderate' ? '
 
 // Right under the answer: log this fish in the app. Phones get their own store
 // (the app opens straight to the camera ID and keeps a log of finds); desktop gets
-// both stores and QR codes. ct / utm_campaign = web-identify-result.
+// both stores and QR codes. Source identify, utm_content = identify-result.
 function resultAppBox(top) {
   const p = platform();
   const name = esc(top.commonName || 'this fish');
-  const ios = `<a class="fc-store fc-store-main" data-store="ios" href="${esc(CONFIG.appStoreUrl)}?pt=${CONFIG.appProviderToken}&amp;ct=web-identify-result&amp;mt=8" rel="noopener">Download on the App Store</a>`;
+  const ios = `<a class="fc-store fc-store-main" data-store="ios" href="${esc(iosStoreUrl())}" rel="noopener">Download on the App Store</a>`;
   const android = CONFIG.playLive
-    ? `<a class="fc-store fc-store-main" data-store="android" href="${esc(CONFIG.playUrl)}&amp;referrer=${encodeURIComponent('utm_source=fishcareai.com&utm_medium=web&utm_campaign=web-identify-result')}" rel="noopener">Get it on Google Play</a>`
+    ? `<a class="fc-store fc-store-main" data-store="android" href="${esc(playStoreUrl('identify-result'))}" rel="noopener">Get it on Google Play</a>`
     : '';
   const buttons = p === 'ios' ? ios : p === 'android' ? (android || ios) : ios + android;
   const open = CONFIG.iosIdentifyLive && top.speciesId
@@ -603,10 +617,10 @@ async function init() {
     const t = ev.target.closest && ev.target.closest('.fc-signup-open, .fc-open-app, .fc-store');
     if (!t) return;
     const box = t.closest('.fc-result-app');
-    if (box) track('identify_result_app_click', { store: t.dataset.store || 'open', species_id: box.dataset.species || '', device: platform() });
+    if (box) track('identify_result_app_click', { store: t.dataset.store || 'open', species_id: box.dataset.species || '', device: platform(), source: CTA_SOURCE });
     if (t.classList.contains('fc-signup-open')) { ev.preventDefault(); openSignup('result'); }
     else if (t.classList.contains('fc-open-app')) track('identify_open_app_click', { species_id: t.dataset.species || '' });
-    else if (t.dataset.store) track('identify_store_click', { store: t.dataset.store });
+    else if (t.dataset.store) track('identify_store_click', { store: t.dataset.store, source: CTA_SOURCE });
   });
 
   // Restore the remaining count for a returning visitor (no API call).
@@ -634,7 +648,7 @@ if (MOCK) window.fcIdentifyMockReset = () => { localStorage.removeItem(MOCK_KEY)
   if (!slot) return;
   slot.innerHTML = `<div class="fc-actions">${storeButtons('identify-page')}</div>`;
   const card = slot.closest('.id-app');
-  const p = { placement: 'identify-page', button_location: 'identify-page', page_category: 'tools', page_type: 'fish_identifier', campaign: 'website_app_promotion' };
+  const p = { placement: 'identify-page', button_location: 'identify-page', page_category: 'tools', page_type: 'fish_identifier', campaign: 'website_app_promotion', source: CTA_SOURCE, cta_text: CTA_TEXT };
   slot.querySelectorAll('a[data-store]').forEach((a) => a.addEventListener('click', () => {
     const store = a.dataset.store === 'ios' ? 'app_store' : 'google_play';
     track('app_cta_click', { ...p, destination: store });

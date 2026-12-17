@@ -264,6 +264,9 @@ section.content-section li::marker{color:var(--teal)}
 .fc-result-app .fc-link-btn{display:inline-block;margin-top:10px;font-size:.82rem}
 .fc-store-main{background:var(--grad);border-color:transparent;color:var(--on-grad);padding:12px 22px;font-size:.9rem}
 .fc-store-main:hover{background:#4FD6C5;color:var(--on-grad)}
+/* Phone CTA on the app card: one full-width "Identify My Fish" button plus a note. */
+.id-app .fc-store-main{display:flex;justify-content:center;width:100%;min-height:48px;box-sizing:border-box}
+.fc-store-note{display:block;width:100%;margin-top:6px;font-size:.8rem;color:var(--muted);text-align:center}
 
 /* Sign-up dialog */
 .fc-modal{margin:auto;max-width:440px;width:calc(100% - 32px);border:1px solid var(--line-2);border-radius:24px;background:var(--glass);color:var(--ink);padding:28px 24px;box-shadow:0 40px 120px rgba(2,10,18,.4)}
