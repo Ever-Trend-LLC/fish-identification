@@ -63,9 +63,6 @@ main.id-home{max-width:1160px}
 
 .crumbs,.hero,.id-hero{border:0 solid;border-image:linear-gradient(#051A2C,#051A2C) fill 0/0/0 100vw}
 .hero,.id-hero{border-image-source:var(--band)}
-/* Auto ads often land between the breadcrumb and the title: keep the band whole.
-   !important because site-compliance.js styles these slots with it. */
-.crumbs+.google-auto-placed{margin:0!important;padding-bottom:1.4rem!important;border:0 solid!important;border-image:linear-gradient(#051A2C,#051A2C) fill 0/0/0 100vw!important}
 .crumbs{font-size:.8rem;color:var(--muted);padding:22px 0 0}
 .crumbs a{color:var(--muted);text-decoration:none}
 .crumbs a:hover{color:#fff}
@@ -315,9 +312,8 @@ section.content-section li::marker{color:var(--teal)}
 /* ── /identify/ tool-first hero: three entry points ─────────────────────── */
 .id-hero-tool{grid-template-columns:minmax(0,1fr) minmax(0,540px);align-items:start}
 .id-hero-tool .id-hero-copy h1{font-size:clamp(2.1rem,4.4vw,3.2rem)}
-/* AdSense Auto ads (.google-auto-placed) sometimes land inside the hero grid and
-   push the photo tool below them. Pin intro and tool to the first row; anything
-   else dropped into the grid spans the full width underneath. */
+/* Pin intro and tool to the first row; anything else in the grid spans the
+   full width underneath. */
 .id-hero>.id-hero-copy{grid-column:1;grid-row:1}
 .id-hero>.id-tool{grid-column:2;grid-row:1}
 .id-hero>:not(.id-hero-copy):not(.id-tool){grid-column:1/-1;margin:0!important}
